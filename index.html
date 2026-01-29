@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RAVINDO | Minggu 7: Pengenalan Kontrol Automasi Kapal</title>
+  <style>
+    :root {
+      --primary: #0d47a1;
+      --secondary: #ff6d00;
+      --light: #e3f2fd;
+      --dark: #01579b;
+      --danger: #d32f2f;
+      --success: #2e7d32;
+      --text: #212121;
+      --bg: #f5f9ff;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    header {
+      background: linear-gradient(to right, var(--primary), var(--dark));
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    h2 {
+      font-size: 1.6rem;
+      margin: 25px 0 15px;
+      color: var(--primary);
+      border-bottom: 2px solid var(--light);
+      padding-bottom: 8px;
+    }
+    h3 {
+      font-size: 1.3rem;
+      margin: 20px 0 12px;
+      color: var(--dark);
+    }
+    p, ul, ol {
+      margin-bottom: 16px;
+    }
+    ul, ol {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .highlight {
+      background-color: #fff8e1;
+      padding: 16px;
+      border-left: 4px solid var(--secondary);
+      margin: 20px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .pillar {
+      display: flex;
+      gap: 16px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+    .pillar-card {
+      flex: 1;
+      min-width: 200px;
+      background: var(--light);
+      padding: 20px;
+      border-radius: 10px;
+      border-top: 4px solid;
+    }
+    .head { border-color: #2196f3; }
+    .hand { border-color: #4caf50; }
+    .heart { border-color: #f44336; }
+    .habit { border-color: #9c27b0; }
+    .pillar-card h4 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    pre {
+      background: #263238;
+      color: #eeeeee;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: monospace;
+      font-size: 0.95rem;
+    }
+    .story {
+      background: #f9f9f9;
+      border-left: 4px solid var(--danger);
+      padding: 20px;
+      margin: 25px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .story h4 {
+      color: var(--danger);
+      margin-bottom: 12px;
+    }
+    .regulation-box {
+      background: #f3e5f5;
+      border-left: 4px solid #9c27b0;
+      padding: 16px;
+      margin: 20px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .regulation-box h4 {
+      color: #6a1b9a;
+      margin-bottom: 10px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--dark);
+      font-size: 0.9rem;
+      border-top: 1px solid #eee;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.4rem; }
+      .container { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📚 RAVINDO MARITIME LEARNING SYSTEM</h1>
+      <p>Semester 2: Sistem Kelistrikan Kapal & Kontrol Automasi</p>
+      <h2 style="color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">🧰 MINGGU 7: PENGANTAR KONTROL AUTOMASI KAPAL</h2>
+      <p><em>"Bagaimana Mesin Bisa Jalan Sendiri Tanpa Tekan Tombol?"</em></p>
+    </header>
+
+    <main style="padding: 25px;">
+      <section>
+        <h2>1️⃣ IDENTITAS MODUL</h2>
+        <p><strong>Semester/Level:</strong> Semester 2 – Sistem Kelistrikan Kapal & Kontrol Automasi<br>
+        <strong>Minggu:</strong> 7 dari 16<br>
+        <strong>Judul Modul:</strong> Pengenalan Kontrol Automasi Kapal<br>
+        <strong>Judul Sederhana:</strong> "Otak Listrik Kapal"<br>
+        <strong>Durasi Belajar Mandiri:</strong> 8 jam<br>
+        <strong>Durasi Kelas:</strong> 3 jam (simulasi kontrol dasar)</p>
+
+        <p><strong>Fokus Minggu Ini:</strong><br>
+        Kamu akan belajar **prinsip dasar kontrol otomatis**: sensor, aktuator, loop umpan balik, dan bagaimana sistem ini diatur oleh **standar klasifikasi internasional**.</p>
+
+        <p><strong>Prasyarat:</strong><br>
+        - Sudah paham sistem baterai & emergency (Minggu 6)<br>
+        - Pernah lihat panel kontrol di simulator</p>
+
+        <p><strong>Yang Akan Kamu Pelajari:</strong><br>
+        - Sensor & aktuator di kapal<br>
+        - Loop kontrol terbuka vs tertutup<br>
+        - Regulasi IACS & BKI tentang automasi<br>
+        - Membaca diagram kontrol sederhana</p>
+      </section>
+
+      <section class="regulation-box">
+        <h4>📜 REGULASI & KEBIJAKAN (IACS / BKI)</h4>
+        <p><strong>IACS (International Association of Classification Societies):</strong><br>
+        - Mensyaratkan semua sistem automasi harus memiliki **mode manual cadangan**<br>
+        - Harus ada **alarm kegagalan otomasi**<br>
+        - Sistem harus lolos uji **fail-safe** (jika rusak → aman, bukan bahaya)</p>
+        <p><strong>BKI (Biro Klasifikasi Indonesia):</strong><br>
+        - Aturan BKI Bab 5: Sistem kontrol harus **terdokumentasi lengkap**<br>
+        - Operator wajib dilatih sesuai **STCW Regulation III/1**<br>
+        - Semua sensor tekanan/suhu harus dikalibrasi **minimal 1x per tahun</strong></p>
+      </section>
+
+      <section>
+        <h2>2️⃣ TUJUAN PEMBELAJARAN</h2>
+        <p>Setelah minggu ini, kamu <strong>HARUS BISA:</strong></p>
+
+        <h3>A. Pengetahuan (Kamu TAHU):</h3>
+        <ol>
+          <li>Menjelaskan perbedaan **loop kontrol terbuka** dan **tertutup**</li>
+          <li>Menyebutkan 3 jenis **sensor** (suhu, tekanan, level) dan **aktuator** (katup, pompa, relay)</li>
+          <li>Memahami prinsip **fail-safe** dalam desain sistem automasi</li>
+        </ol>
+
+        <h3>B. Keterampilan (Kamu BISA):</h3>
+        <ol>
+          <li>Membaca diagram kontrol sederhana (P&ID dasar)</li>
+          <li>Mengidentifikasi sensor & aktuator di panel simulasi</li>
+          <li>Menjelaskan alur kerja sistem pendingin otomatis</li>
+        </ol>
+
+        <h3>C. Sikap (Kamu PEDULI):</h3>
+        <ol>
+          <li>Tidak mematikan alarm otomasi karena "ganggu"</li>
+          <li>Selalu cek mode manual saat sistem otomatis gagal</li>
+          <li>Rapi dalam membaca & menyimpan dokumen kontrol</li>
+        </ol>
+
+        <h3>D. Kebiasaan (Kamu RUTIN):</h3>
+        <ol>
+          <li>Setiap shift: verifikasi status sistem automasi</li>
+          <li>Setiap bulan: laporkan jika sensor lambat respons</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>3️⃣ THE 4 PILLARS OF LEARNING (HELD)</h2>
+        <div class="pillar">
+          <div class="pillar-card head">
+            <h4>🧠 HEAD (35%) - Kamu Harus PAHAM</h4>
+            <p><strong>Konsep Dasar:</strong></p>
+            <pre>Loop Terbuka:
+- Tidak ada umpan balik
+- Contoh: Lampu nyalakan manual
+
+Loop Tertutup (Feedback):
+- Ada sensor → bandingkan dengan target
+- Contoh: AC otomatis mati saat suhu cukup
+
+Sensor Umum:
+• PT100 (suhu)
+• Pressure transmitter (tekanan)
+• Level switch (ketinggian air)
+
+Aktuator:
+• Solenoid valve (katup otomatis)
+• Motor pompa
+• Relay elektromagnetik</pre>
+          </div>
+
+          <div class="pillar-card hand">
+            <h4>🔧 HAND (30%) - Kamu Harus BISA</h4>
+            <p><strong>Latihan Praktik:</strong></p>
+            <pre>1. Amati panel simulasi:
+   • Cari sensor suhu di tangki
+   • Temukan katup solenoid
+
+2. Baca diagram kontrol:
+   • Garis penuh = pipa
+   • Garis putus = sinyal listrik
+
+3. Simulasi kegagalan:
+   • Matikan sensor → amati respons sistem
+   • Aktifkan mode manual → ambil alih kontrol</pre>
+          </div>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-card heart">
+            <h4>❤️ HEART (20%) - Kamu Harus PEDULI</h4>
+            <p><strong>Sikap Profesional:</strong></p>
+            <pre>• Otomasi bukan pengganti manusia — itu alat bantu
+• Alarm bukan gangguan — itu peringatan nyawa
+• Dokumentasi = bukti kompetensi
+• Jangan percaya 100% pada sistem otomatis</pre>
+          </div>
+
+          <div class="pillar-card habit">
+            <h4>🔁 HABIT (15%) - Kamu Harus RUTIN</h4>
+            <p><strong>Rutinitas Operator:</strong></p>
+            <pre>☐ Sebelum shift: cek status semua alarm
+☐ Saat sistem gagal: catat gejala sebelum reset
+☐ Simpan logbook kontrol harian
+☐ Laporkan sensor yang "ngaco"</pre>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>4️⃣ MATERI INTI: OTOMASI = OTAK, BUKAN PENGGANTI MANUSIA</h2>
+        <p>Di kapal modern, **mesin bisa jalan sendiri**: pompa nyala otomatis, suhu diatur sendiri, tekanan dikontrol tanpa sentuhan. Tapi ini **bukan sihir** — ini **sistem kontrol otomatis**.</p>
+
+        <div class="highlight">
+          <p><strong>Prinsip Utama: Feedback Loop</strong><br>
+          1. Sensor ukur kondisi (misal: suhu 80°C)<br>
+          2. Bandingkan dengan target (misal: 70°C)<br>
+          3. Jika beda → aktuator kerja (nyalakan kipas)<br>
+          4. Ulangi terus-menerus</p>
+        </div>
+
+        <h3>Analogi Sederhana: AC Rumah</h3>
+        <p>Kamu set AC ke 24°C. Sensor di AC terus ukur suhu ruang. Jika panas >24°C → kompresor nyala. Jika sudah dingin → mati. Itu **loop tertutup**!</p>
+
+        <div class="story">
+          <h4>❤️ Cerita Nyata: Kapal Mati Total karena Sensor Rusak</h4>
+          <p><strong>Kejadian:</strong><br>
+          Di kapal tanker, sensor suhu pendingin mesin utama rusak. Sistem otomatis salah baca → matikan pompa pendingin. Mesin overheat → mati total di tengah Selat Malaka.</p>
+          <p><strong>Akibat:</strong><br>
+          - Kapal macet 12 jam<br>
+          - Rugi operasional Rp 800 juta<br>
+          - Investigasi BKI: operator tidak cek mode manual</p>
+          <p><strong>Pelajaran:</strong><br>
+          <strong>Otomasi butuh pengawasan manusia. Jangan biarkan sistem bekerja sendiri tanpa verifikasi.</strong></p>
+        </div>
+
+        <h3>Latihan di Kelas:</h3>
+        <p>Kamu akan:<br>
+        - Gunakan simulator TechSim 5000 (seperti di Pirireis University)<br>
+        - Latihan baca diagram kontrol pendingin<br>
+        - Simulasi kegagalan sensor & ambil alih manual</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 RAVINDO MARITIME LEARNING SYSTEM | Untuk Taruna yang Ingin Memahami Otak Kapal</p>
+      <p>⚓ Otomasi yang Baik = Manusia + Mesin yang Selaras! 🔥</p>
+    </footer>
+  </div>
+</body>
+</html>
+
